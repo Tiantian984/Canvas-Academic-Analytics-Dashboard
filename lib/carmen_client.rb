@@ -1,4 +1,3 @@
-# lib/carmen_client.rb
 require 'httparty'
 require 'json'
 require 'date'
@@ -14,21 +13,18 @@ class CarmenClient
     }
   end
 
-  # User Related 
+  # ==================== User Related ====================
   
-  # Get current user information
   def get_user_profile
     make_request("#{BASE_URL}/users/self/profile")
   end
 
-  # Course Related
+  # ==================== Course Related ====================
   
-  # Get all courses
   def get_courses
     make_request("#{BASE_URL}/courses")
   end
 
-  # Get current semester courses (only returns available status)
   def get_current_courses(semester_code = "AU24")
     courses = get_courses
     return [] unless courses.is_a?(Array)
@@ -41,24 +37,20 @@ class CarmenClient
     end
   end
 
-  # Get single course details
   def get_course(course_id)
     make_request("#{BASE_URL}/courses/#{course_id}")
   end
 
-  # Assignment Related
+  # ==================== Assignment Related ====================
   
-  # Get all assignments for a course
   def get_assignments(course_id)
     make_request("#{BASE_URL}/courses/#{course_id}/assignments")
   end
 
-  # Get single assignment details
   def get_assignment(course_id, assignment_id)
     make_request("#{BASE_URL}/courses/#{course_id}/assignments/#{assignment_id}")
   end
 
-  # Get upcoming assignments (within n days)
   def get_upcoming_assignments(course_id, days = 7)
     assignments = get_assignments(course_id)
     return [] unless assignments.is_a?(Array)
@@ -74,7 +66,6 @@ class CarmenClient
     end.sort_by { |a| a['due_at'] }
   end
 
-  # Get all upcoming assignments from all courses
   def get_all_upcoming_assignments(days = 7)
     courses = get_current_courses
     all_assignments = []
@@ -91,47 +82,80 @@ class CarmenClient
     all_assignments.sort_by { |a| a['due_at'] }
   end
 
-  # Grade Related 
+  # ==================== Grade Related (仅原始数据) ====================
   
-  # Get course grades
+  # 获取单门课程的成绩原始数据
   def get_grades(course_id)
     make_request("#{BASE_URL}/courses/#{course_id}/assignments?include[]=submission")
   end
 
-  # Get grade summary for all courses
+  # 获取所有当前课程的成绩原始数据
   def get_all_grades
     courses = get_current_courses
-    grades_summary = []
+    grades_data = []
     
     courses.each do |course|
       grades = get_grades(course['id'])
       next unless grades.is_a?(Array)
       
-      grades_summary << {
+      # 只返回原始数据，添加课程信息便于识别
+      grades_data << {
         'course_id' => course['id'],
         'course_name' => course['name'],
-        'assignments' => grades.map do |assignment|
-          {
-            'name' => assignment['name'],
-            'points_possible' => assignment['points_possible'],
-            'score' => assignment.dig('submission', 'score'),
-            'grade' => assignment.dig('submission', 'grade')
-          }
-        end
+        'assignments' => grades  # 保留完整的原始作业和提交数据
       }
     end
     
-    grades_summary
+    grades_data
   end
 
-  # Announcement Related 
+  # 获取所有学期的课程（不分组，只过滤）
+  def get_all_semesters_courses
+    courses = get_courses
+    return [] unless courses.is_a?(Array)
+    
+    courses.select do |course|
+      course['name'] && 
+      !course['name'].empty? && 
+      course['workflow_state'] == 'available'
+    end
+  end
+
+  # 获取所有课程的成绩原始数据（包括历史学期）
+  def get_all_courses_grades
+    courses = get_all_semesters_courses
+    grades_data = []
+    
+    courses.each do |course|
+      grades = get_grades(course['id'])
+      next unless grades.is_a?(Array)
+      
+      grades_data << {
+        'course_id' => course['id'],
+        'course_name' => course['name'],
+        'assignments' => grades
+      }
+    end
+    
+    grades_data
+  end
+
+  # 获取单个作业的提交详情
+  def get_submission(course_id, assignment_id, user_id = 'self')
+    make_request("#{BASE_URL}/courses/#{course_id}/assignments/#{assignment_id}/submissions/#{user_id}")
+  end
+
+  # 获取课程的成绩簿数据（如果有权限）
+  def get_gradebook_history(course_id)
+    make_request("#{BASE_URL}/courses/#{course_id}/gradebook_history/feed")
+  end
+
+  # ==================== Announcement Related ====================
   
-  # Get course announcements
   def get_announcements(course_id, limit = 10)
     make_request("#{BASE_URL}/courses/#{course_id}/discussion_topics?only_announcements=true&per_page=#{limit}")
   end
 
-  # Get latest announcements from all courses
   def get_all_announcements(limit_per_course = 5)
     courses = get_current_courses
     all_announcements = []
@@ -150,21 +174,18 @@ class CarmenClient
     all_announcements.sort_by { |a| a['posted_at'] }.reverse
   end
 
-  # Module/Content Related 
+  # ==================== Module Related ====================
   
-  # Get course modules
   def get_modules(course_id)
     make_request("#{BASE_URL}/courses/#{course_id}/modules")
   end
 
-  # Get module items
   def get_module_items(course_id, module_id)
     make_request("#{BASE_URL}/courses/#{course_id}/modules/#{module_id}/items")
   end
 
-  # Calendar Related 
+  # ==================== Calendar Related ====================
   
-  # Get calendar events
   def get_calendar_events(start_date = nil, end_date = nil)
     start_date ||= Date.today.to_s
     end_date ||= (Date.today + 30).to_s
@@ -172,25 +193,22 @@ class CarmenClient
     make_request("#{BASE_URL}/calendar_events?start_date=#{start_date}&end_date=#{end_date}")
   end
 
-  # File Related 
+  # ==================== File Related ====================
   
-  # Get course file list
   def get_course_files(course_id)
     make_request("#{BASE_URL}/courses/#{course_id}/files")
   end
 
-  # Search files
   def search_files(course_id, search_term)
     make_request("#{BASE_URL}/courses/#{course_id}/files?search_term=#{search_term}")
   end
 
   private
 
-  # Unified request handling method
+  # Unified request handling
   def make_request(url)
     response = HTTParty.get(url, headers: @headers)
     
-    # Error handling
     if response.code != 200
       return {
         'error' => true,
