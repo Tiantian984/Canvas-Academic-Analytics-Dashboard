@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OSU Academic Archive — Assignments</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <h1>OSU Academic Archive</h1>
+      <p class="subtitle">Assignments overview (Canvas → Processed)</p>
+    </header>
+
+    <!-- Top Summary / KPIs -->
+    <section class="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Overview</h2>
+      <div class="kpis">
+        <div class="kpi">
+          <span class="kpi-label">Total Assignments</span>
+          <span class="kpi-value" id="kpi-total">—</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Due in 7 Days</span>
+          <span class="kpi-value" id="kpi-due7">—</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Overdue</span>
+          <span class="kpi-value" id="kpi-overdue">—</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Graded %</span>
+          <span class="kpi-value" id="kpi-graded-rate">—</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Avg Assignment Score</span>
+          <span class="kpi-value" id="kpi-avg-score">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="chart-card" aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Assignments per Term</h2>
+      <canvas id="termChart" height="120"></canvas>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Filters</h2>
+      <div class="filter-row">
+        <label>
+          Term
+          <select id="term-filter">
+            <option value="all">All</option>
+          </select>
+        </label>
+        <label>
+          Status
+          <select id="status-filter">
+            <option value="all">All</option>
+            <option value="upcoming">Upcoming (≤7d)</option>
+            <option value="overdue">Overdue</option>
+            <option value="graded">Graded</option>
+            <option value="open">Open</option>
+          </select>
+        </label>
+        <label>
+          Search
+          <input id="search" type="search" placeholder="Assignment, course, or type" />
+        </label>
+      </div>
+    </section>
+
+    <!-- Terms + Upcoming + Assignments -->
+    <main id="terms"></main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <button id="exportPdfBtn" class="btn">Export to PDF</button>
+      <small>Data sourced via Canvas (Carmen) REST API.</small>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
