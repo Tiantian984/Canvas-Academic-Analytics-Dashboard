@@ -74,3 +74,65 @@ select, input[type="search"], .btn { padding: 8px 10px; border: 1px solid var(--
 .site-footer { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; margin-bottom: 24px; }
 .site-footer small { color: var(--muted); }
 
+/* ---- Assignment-centric additions ---- */
+
+/* Chart card */
+.chart-card {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Pills / chips */
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+  border: 1px solid var(--line);
+}
+
+.pill-upcoming { background: #eef6ff; color: #1d4ed8; }
+.pill-overdue  { background: #fef2f2; color: #dc2626; }
+.pill-graded   { background: #ecfdf5; color: #16a34a; }
+.pill-open     { background: #fff7ed; color: #c2410c; }
+
+/* Upcoming list */
+.upcoming-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.upcoming-item {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* Assignments table */
+.assignments { width: 100%; border-collapse: collapse; overflow: hidden; }
+.assignments th, .assignments td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.assignments thead th { background: #f2f5f9; color: #0f172a; }
+@media (prefers-color-scheme: dark) {
+  .assignments thead th { background: #0e1426; color: var(--fg); }
+}
+
+/* Links inside names */
+.item-name a { color: inherit; text-decoration: underline; }
+
+/* Buttons */
+.btn { background: var(--brand); color: #fff; border: none; cursor: pointer; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* Print-friendly export */
+@media print {
+  .site-header, .filters, .site-footer, #exportPdfBtn { display: none !important; }
+  body { background: #fff; }
+  section, main { border: none; box-shadow: none; }
+}
