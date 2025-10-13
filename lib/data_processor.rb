@@ -56,7 +56,9 @@ module Processor
           name:  c[:name],
           grade: c[:final_grade],
           gpa:   c[:gpa_value],
-          score: c[:current_score]
+          score: c[:current_score],
+          # revise1-4 show courses
+          id:    c[:id]
         }
       end
 

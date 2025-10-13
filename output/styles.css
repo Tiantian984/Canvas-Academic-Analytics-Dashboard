@@ -175,3 +175,64 @@ tr:hover {
   object-fit: cover; 
   border-radius: 10px; 
 }
+/* revise1-3 */
+/* table tbody tr:hover {
+  background-color: #f6f1e9;
+  cursor: pointer;
+}
+
+tr:hover {
+  background-color: #f6f1e9 !important;
+  cursor: pointer;
+  transform: scale(1.005);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-in-out;
+} */
+ /* Hover effect for assignment rows */
+.assignments-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.assignments-table th,
+.assignments-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #ccc;
+  text-align: left;
+}
+
+/* .assignments-table tbody tr:hover {
+  background-color: #f6f1e9;
+  cursor: pointer;
+} */
+
+.courses-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.courses-table th,
+.courses-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.courses-table tbody tr:hover {
+  background-color: #f6f1e9;
+  cursor: pointer;
+}
+
+/* for assignment */
+.assignment-link {
+  color: #2a2aa5;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.assignment-link:hover {
+  color: #0000ff;
+}

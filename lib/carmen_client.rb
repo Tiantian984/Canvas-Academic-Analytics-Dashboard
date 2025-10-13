@@ -71,7 +71,7 @@ class CarmenClient
   
   # Get all assignments for a specific course
   def get_assignments(course_id)
-    make_request("#{BASE_URL}/courses/#{course_id}/assignments")
+    make_request("#{BASE_URL}/courses/#{course_id}/assignments?include[]=submission")
   end
 
   # Get a specific assignment by course ID and assignment ID

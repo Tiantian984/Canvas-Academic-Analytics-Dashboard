@@ -111,6 +111,39 @@ get '/api/terms' do
   end
 end
 
+# revise1-2/4 for fetching assignments
+get '/api/assignments' do
+  ensure_token!
+  course_id = params['course_id'].to_i
+  json_err("Missing course_id", status: 400) if course_id.to_s.strip.empty?
+
+  begin
+    client = CarmenClient.new(TOKEN)
+
+    course = client.get_course(course_id)
+    assignments_raw = client.get_assignments(course_id)
+    # debugg
+    puts " assignments_raw: #{assignments_raw.inspect}"
+    # fetch key info for course-assignment page
+    assignments = assignments_raw.map do |a|
+      {
+        name: a['name'],
+        score: a.dig('submission', 'score') || nil,
+        out_of: a['points_possible'],
+        status: a.dig('submission', 'workflow_state') || 'unsubmitted'
+      }
+    end
+
+    json_ok({
+      course_id: course_id,
+      course_name: course['name'],
+      assignments: assignments
+    })
+  rescue => e
+    json_err("Failed to fetch assignments", detail: e.message)
+  end
+end
+
 get '/api/search' do
   ensure_token!
   q = params['q'].to_s.strip

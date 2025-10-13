@@ -87,9 +87,6 @@ async function loadTerms() {
       const termElement = document.createElement('section');
       termElement.classList.add('term');
       termElement.innerHTML = `
-
-      
-
         <h3>${term.term_name}</h3>
         <div class="term-stats">
           <p>Term GPA: ${term.term_gpa || '—'}</p>
@@ -105,8 +102,9 @@ async function loadTerms() {
             </tr>
           </thead>
           <tbody>
+           <!-- revise1-1 -->
             ${term.courses.map((course) => `
-              <tr>
+              <tr onclick="viewCourse('${course.id}')">
                 <td>${course.name ?? '—'}</td>
                 <td class="grade ${getGradeClass(course.grade)}">${course.grade ?? '—'}</td>
                 <td>${course.gpa ?? '—'}</td>
@@ -117,31 +115,6 @@ async function loadTerms() {
         </table>
       `;
       termsContainer.appendChild(termElement);
-      const rows = termElement.querySelectorAll('tbody tr');
-      rows.forEach((row, index) => {
-        if (index % 2 === 0) { 
-          const courseCell = row.querySelector('.clickable-course');
-          const noteRow = rows[index + 1];
-          const form = noteRow.querySelector('.note-form');
-          const textarea = noteRow.querySelector('.note-textarea');
-          const courseKey = courseCell.textContent.trim();
-
-         
-          courseCell.addEventListener('click', () => {
-            noteRow.style.display = noteRow.style.display === 'none' ? 'table-row' : 'none';
-            textarea.value = localStorage.getItem(`note-${courseKey}`) || '';
-          });
-
-         
-          form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            localStorage.setItem(`note-${courseKey}`, textarea.value);
-            alert('Note saved!');
-          });
-        }
-      });
-            
-
     });
 
     renderScoreChart(allCourses);  // revise5
@@ -180,3 +153,9 @@ document.getElementById('exportPdfBtn').addEventListener('click', async () => {
     alert('Error exporting PDF: ' + err.message);
   }
 });
+
+// revise1-2
+function viewCourse(courseId) {
+  if (!courseId) return;
+  window.location.href = `/course.html?course_id=${courseId}`;
+}
