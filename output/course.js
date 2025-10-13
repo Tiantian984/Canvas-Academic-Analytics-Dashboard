@@ -39,17 +39,21 @@ async function loadAssignments(courseId) {
   const list = document.getElementById('assignment-list');
   list.innerHTML = '';
 
-  data.assignments.forEach(a => {
-    console.log('Assignment raw data:', a); // debugg for no hw status
+  data.assignments.forEach(a => { 
+  console.log('Assignment:', a.name, ' | html_url:', a.html_url, ' | id:', a.id);
 
     const row = document.createElement('tr');
     row.innerHTML = `
       <td>
         ${
-          a.id
-            // ? `<a href="assignment.html?course_id=${courseId}&assignment_id=${a.id ?? ''}" class="assignment-link">${a.name}</a>`
-            ? `<a href="/assignments/${a.id}" class="assignment-link">${a.name}</a>`
-            : (a.name ?? '-')
+          // a.html_url
+          //   ? `<a href="${a.html_url}" target="_blank" class="assignment-link">${a.name}</a>`
+          //   : (a.name ?? '-')
+          (() => {
+           const link = a.html_url || `https://osu.instructure.com/courses/${courseId}/assignments/${a.id}`;
+           return `<a href="${link}" target="_blank" class="assignment-link">${a.name}</a>`;
+          })()
+
         }
       </td>
       <td>${a.score ?? '—'}</td>
@@ -58,8 +62,48 @@ async function loadAssignments(courseId) {
     `;
     list.appendChild(row);
   });
-}
 
+  // ====== Draw performance chart ======
+  const graded = data.assignments
+    .filter(a =>
+      a.score !== null &&
+      a.out_of &&
+      a.out_of > 0 && // Avoid division by zero
+      !/bonus|practice|extra/i.test(a.name) // Filter out bonus/practice categories
+    );
+
+  if (graded.length > 0) {
+    const labels = graded.map(a => a.name);
+    const scores = graded.map(a => (a.score / a.out_of) * 100);
+
+    const ctx = document.getElementById('scoreTrend');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Score Percentage',
+          data: scores,
+          borderColor: 'rgba(54, 162, 235, 0.8)',
+          borderWidth: 2,
+          tension: 0.25,
+          fill: {
+            target: 'origin',
+            above: 'rgba(54, 162, 235, 0.1)'
+          },
+          pointRadius: 3,
+        }]
+      },
+      options: {
+        scales: {
+          y: { beginAtZero: true, max: 100, title: { display: true, text: 'Score (%)' } },
+          x: { title: { display: false, text: 'Assignments' } }
+        }
+      }
+    });
+  }
+
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   const courseId = getCourseIdFromUrl();

@@ -19,7 +19,9 @@ function renderScoreChart(courses) {
         data: data,
         backgroundColor: 'rgba(54, 162, 235, 0.6)',
         borderColor: 'rgba(54, 162, 235, 1)',
-        borderWidth: 1
+        borderWidth: 1,
+        barPercentage: 0.7,       
+        categoryPercentage: 0.6
       }]
     },
     options: {//revise6
@@ -136,23 +138,23 @@ document.addEventListener('DOMContentLoaded', async () => {
   await loadTerms();
 });
 
-//Export PDF hit button event
-document.getElementById('exportPdfBtn').addEventListener('click', async () => {
-  try {
-    const res = await fetch('/api/export_pdf');
-    if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-    const data = await res.json();
+// //Export PDF hit button event
+// document.getElementById('exportPdfBtn').addEventListener('click', async () => {
+//   try {
+//     const res = await fetch('/api/export_pdf');
+//     if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+//     const data = await res.json();
 
-    if (data.download_url) {
-      window.open(data.download_url, '_blank');
-    } else {
-      alert(data.error || 'Failed to generate transcript.');
-    }
-  } catch (err) {
-    console.error('Export PDF error:', err);
-    alert('Error exporting PDF: ' + err.message);
-  }
-});
+//     if (data.download_url) {
+//       window.open(data.download_url, '_blank');
+//     } else {
+//       alert(data.error || 'Failed to generate transcript.');
+//     }
+//   } catch (err) {
+//     console.error('Export PDF error:', err);
+//     alert('Error exporting PDF: ' + err.message);
+//   }
+// });
 
 // revise1-2
 function viewCourse(courseId) {
