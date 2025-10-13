@@ -1,6 +1,6 @@
 # Project 3
 ### Group2
-- This is a Ruby + JavaScript web application built for 3901 Project 3,  designed to fetch and display CarmenCanvas course and assignment data via API calls.
+- A Ruby + JavaScript web app for Project 3 that turns CarmenCanvas course data into something actually easy and clear to look at. Here, you can easily keep track of your assignment performance. Everything under control!
 
 ## Contributing*
 Team Members:
@@ -68,7 +68,11 @@ project3/
 
 ## Feature
 
-
+- Real-time Data Fetching. Retrieves up-to-date course and assignment data directly from CarmenCanvas API.
+- Assignment Dashboard. Lists all assignments with scores, grading status, and quick links to Canvas pages.
+- Performance Visualization. Renders charts (bar & line) to visualize your learning trends over time:)
+- Clean, Responsive UI. Built with HTML, CSS, and Chart.js for a modern, minimal interface.
+- Modular Backend Design. Implemented with Sinatra and Ruby for maintainable API logic.
 
 ## Testing
 
