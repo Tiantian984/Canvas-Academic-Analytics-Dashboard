@@ -16,6 +16,7 @@ CANDIDATE_DIRS = [
 FRONTEND_DIR =
   CANDIDATE_DIRS.find { |d| d && File.exist?(File.expand_path(File.join(d, 'index.html'), __dir__)) } ||
   File.expand_path('.', __dir__)
+  puts " FRONTEND_DIR resolved to: #{FRONTEND_DIR}"
 
 set :public_folder, File.expand_path(FRONTEND_DIR, __dir__)
 set :static, true
@@ -63,6 +64,9 @@ helpers do
       end
 
     courses = [] unless courses.is_a?(Array)
+    # revised1 for course filter
+    courses = courses.select { |c| c['name'].to_s.include?('AU25') }
+
     return { summary: { total_courses: 0, avg_score: nil, avg_gpa: nil }, terms: [] } if courses.empty?
 
     Processor.build_archive(courses, term_id_map: {}, rounding: rounding)

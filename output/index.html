@@ -1,12 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- revise2 charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>OSU Academic Archive</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <div class="hero-image">
+  <img src="/pic2.jpg" alt="Header Image" class="hero-img" />
+  </div>
+  <div class="container">
   <!-- Header -->
   <header class="site-header">
     <h1>OSU Academic Archive</h1>
@@ -17,11 +23,13 @@
   <section class="summary" aria-labelledby="summary-heading">
     <h2 id="summary-heading">Overview</h2>
     <div class="kpis">
-      <div class="kpi"><span class="kpi-label">Total Courses</span><span class="kpi-value" id="total-courses">—</span></div>
-      <div class="kpi"><span class="kpi-label">Average GPA</span><span class="kpi-value" id="avg-gpa">—</span></div>
-      <div class="kpi"><span class="kpi-label">Average Score</span><span class="kpi-value" id="avg-score">—</span></div>
+      <div class="kpi"><span class="kpi-label">Total Courses: </span><span class="kpi-value" id="total-courses">—</span></div>
+      <div class="kpi"><span class="kpi-label">Average GPA: </span><span class="kpi-value" id="avg-gpa">—</span></div>
+      <div class="kpi"><span class="kpi-label">Average Score:  </span><span class="kpi-value" id="avg-score">—</span></div>
     </div>
   </section>
+  <!-- revise3 charts -->
+  <canvas id="scoreChart" width="450" height="150"></canvas>
 
   <main id="terms" aria-labelledby="terms-heading">
     <h2 id="terms-heading">Terms</h2>
@@ -35,6 +43,8 @@
     <small>Data via Canvas (Carmen) REST API.</small>
   </footer>
 
+   </div> 
+
   <!-- Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas"></script>
@@ -42,5 +52,15 @@
 
   <!-- App -->
   <script src="/app.js"></script>
+
+  <!-- notes -->
+   <div id="note-section" style="display:none; padding: 1rem; border-top: 1px solid #ccc;">
+  <h3 id="note-title"></h3>
+  <form id="note-form">
+    <textarea id="note-input" rows="5" placeholder="Write your notes or comments here..." style="width: 100%;"></textarea><br>
+    <button type="submit" style="margin-top: 0.5rem;">Save Note</button>
+  </form>
+</div>
+<!-- notes -->
 </body>
 </html>

@@ -1,104 +1,177 @@
-body {
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
+  /* ========== GLOBAL FONT SCALE (ADAPTIVE) ========== */
+  html {
+    font-size: 20px; 
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 22px; 
+    }
+  }
+
+  @media (max-width: 768px) {
+    html {
+      font-size: 18px; 
+    }
+  }
+/* ========== GLOBAL RESET ========== */
+* {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-h2, h3, h4 {
-  color: #333;
+body {
+  font-family: "Segoe UI", "Roboto", Arial, sans-serif;
+  background-color: #fffaf0;
+  color: #2e2e2e;
+  line-height: 1.6;
 }
 
-canvas {
-  display: block;
-  margin: 1rem auto;
-  max-width: 600px;
+/* ========== CONTAINER ========== */
+.container {
+  width: 70%;
+  max-width: 1100px;
+  min-width: 700px;
+  margin: 50px auto;
+  padding: 30px 50px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.kpis {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.kpi {
-  background: #f4f4f4;
-  padding: 1rem;
-  border-radius: 5px;
+/* ========== HEADER / TITLE ========== */
+h1 {
   text-align: center;
-  flex: 1;
+  font-size: 2em;
+  color: #341d09;
+  margin-bottom: 40px;
 }
 
-.kpi-label {
-  display: block;
+h2, h3 {
+  color: #341d09;
+  margin-bottom: 15px;
+}
+
+/* ========== OVERVIEW SECTION ========== */
+.overview {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.overview-card {
+  flex: 1 1 30%;
+  background: #e9efff;
+  border-radius: 10px;
+  padding: 20px 25px;
+  text-align: center;
+  color: #341d09;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.overview-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 3px 10px rgba(90, 141, 238, 0.25);
+}
+
+.overview-card h2 {
+  font-size: 2.2em;
+  margin: 5px 0;
+}
+
+/* ========== TERM BLOCKS ========== */
+.term-block {
+  margin-bottom: 45px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #dde3f0;
+}
+
+.term-title {
+  font-size: 1.3em;
   font-weight: bold;
-  margin-bottom: 0.5rem;
+  color: #341d09;
+  margin-bottom: 10px;
+  border-left: 5px solid #5a8dee;
+  padding-left: 12px;
 }
 
-.term {
-  margin-bottom: 2rem;
-}
-
-.term-stats {
-  background: #f9f9f9;
-  padding: 1rem;
-  border-radius: 5px;
-}
-
-.upcoming-assignments {
-  list-style: none;
-  padding: 0;
-}
-
-.upcoming-assignments li {
-  background: #fff;
-  margin: 0.5rem 0;
-  padding: 0.5rem;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-}
-
-.btn {
-  background: #007bff;
-  color: #fff;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.btn:hover {
-  background: #0056b3;
-}
-
-.courses-table {
+/* ========== TABLES ========== */
+table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1rem 0;
+  margin-top: 15px;
+  font-size: 0.95em;
+  background-color: #fffaf0;
 }
 
-.courses-table th, .courses-table td {
-  border: 1px solid #ddd;
-  padding: 0.5rem;
-  text-align: center;
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e6dfd0;
 }
 
-.courses-table th {
-  background-color: #f4f4f4;
+th {
+  background-color: #f6eddc;
+  color: #341d09;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
-.grade-a {
-  color: green;
+tr:nth-child(even) {
+  background-color: #fff9ec;
 }
 
-.grade-b {
-  color: orange;
+tr:hover {
+  background-color: #f0e0c6;
+  transition: background-color 0.2s ease-in-out;
 }
 
-.grade-c {
-  color: red;
+/* ========== TERM METRICS ========== */
+.term-metrics {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #341d09;
 }
 
-.grade-other {
-  color: gray;
+.term-metrics span {
+  margin-right: 15px;
+}
+
+/* ========== EMPTY / UNKNOWN STATE ========== */
+.empty-term {
+  font-style: italic;
+  color: #888;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 768px) {
+  .overview {
+    flex-direction: column;
+  }
+  .overview-card {
+    flex: 1 1 100%;
+  }
+  .container {
+    padding: 25px 20px;
+  }
+}
+
+/* revise8 */
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-bottom: 3px solid #ddd; 
+}
+
+.hero-img {
+  max-width: 100%;
+  height: 200px;
+  max-height: 330px; 
+  object-fit: cover; 
+  border-radius: 10px; 
 }

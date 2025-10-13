@@ -3,6 +3,53 @@ const API = {
   terms: '/api/terms',
 };
 
+// revise4 charts
+function renderScoreChart(courses) {
+  const ctx = document.getElementById('scoreChart');
+
+  const labels = courses.map(course => course.name);
+  const data = courses.map(course => course.score ?? 0);
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Course Scores',
+        data: data,
+        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+        borderColor: 'rgba(54, 162, 235, 1)',
+        borderWidth: 1
+      }]
+    },
+    options: {//revise6
+      plugins: {
+        title: {
+          display: true,
+          text: 'Course Score Chart'
+        },
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+          x: {//revise7
+            ticks: {
+              display: false
+            },
+            grid: {
+              display: false // （可选）隐藏 x 轴的网格线
+            }
+          },//revise7
+        y: {
+          beginAtZero: true,
+          max: 100
+        }//revise6
+      }
+    }
+  });
+}
+
 async function fetchData(url) {
   try {
     const response = await fetch(url);
@@ -27,12 +74,15 @@ async function loadSummary() {
   }
 }
 
+//revise5
 async function loadTerms() {
   const terms = await fetchData(API.terms);
   const termsContainer = document.getElementById('terms');
   termsContainer.innerHTML = ''; // Clear existing content
 
   if (terms) {
+    const allCourses = terms.flatMap(term => term.courses || []);
+
     terms.forEach((term) => {
       const termElement = document.createElement('section');
       termElement.classList.add('term');
@@ -52,25 +102,24 @@ async function loadTerms() {
             </tr>
           </thead>
           <tbody>
-  ${term.courses
-    .map(
-      (course) => `
-    <tr>
-      <td>${course.name ?? '—'}</td>
-      <td class="grade ${getGradeClass(course.grade)}">${course.grade ?? '—'}</td>
-      <td>${course.gpa ?? '—'}</td>
-      <td>${course.score ?? '—'}</td>
-    </tr>
-  `
-    )
-    .join('')}
-</tbody>
+            ${term.courses.map((course) => `
+              <tr>
+                <td>${course.name ?? '—'}</td>
+                <td class="grade ${getGradeClass(course.grade)}">${course.grade ?? '—'}</td>
+                <td>${course.gpa ?? '—'}</td>
+                <td>${course.score ?? '—'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
         </table>
       `;
       termsContainer.appendChild(termElement);
     });
+
+    renderScoreChart(allCourses);  // revise5
   }
 }
+
 
 function getGradeClass(grade) {
   if (typeof grade !== 'string') return 'grade-other';
