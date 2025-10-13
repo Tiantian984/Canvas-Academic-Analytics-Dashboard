@@ -172,6 +172,46 @@ class CarmenClient
     make_request("#{BASE_URL}/courses/#{course_id}/files?search_term=#{search_term}")
   end
 
+   def get_current_courses(semester_code = nil)
+  url = "#{BASE_URL}/courses?enrollment_state=active&include[]=total_scores&per_page=50"
+  res = make_request(url)
+  return [] unless res.is_a?(Array)
+
+  res.select do |course|
+    ok = course['name'].to_s != '' && course['workflow_state'] == 'available'
+    ok &&= course['name'].include?(semester_code) if semester_code.to_s != ''
+    ok
+  end.map do |c|
+    enr = c['enrollments'].is_a?(Array) ? c['enrollments'].first : nil
+    g = enr && enr['grades'].is_a?(Hash) ? enr['grades'] : {}
+    c.merge(
+      'final_grade'   => g['current_grade'],   # maybe nil
+      'current_score' => g['current_score']    # maybe nil
+    )
+  end
+rescue => _
+  []
+end
+
+def get_current_courses_with_scores(semester_code = nil)
+  base = get_current_courses(nil)
+  base = [] unless base.is_a?(Array)
+  filtered = base.select { |c|
+    ok = c['name'].to_s != '' && c['workflow_state'] == 'available'
+    ok &&= c['name'].include?(semester_code) if semester_code.to_s != ''
+    ok
+  }
+  filtered.map do |c|
+    cid = c['id']
+    enr = make_request("#{BASE_URL}/courses/#{cid}/enrollments?type[]=StudentEnrollment&include[]=total_scores&user_id=self")
+    g = (enr.is_a?(Array) && enr.first && enr.first['grades'].is_a?(Hash)) ? enr.first['grades'] : {}
+    c.merge('final_grade' => g['current_grade'], 'current_score' => g['current_score'])
+  end
+rescue
+  []
+end
+
+
   private
 
   # Unified request handling

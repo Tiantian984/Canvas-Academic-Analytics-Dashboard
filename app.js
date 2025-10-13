@@ -52,19 +52,19 @@ async function loadTerms() {
             </tr>
           </thead>
           <tbody>
-            ${term.courses
-              .map(
-                (course) => `
-              <tr>
-                <td>${course.name}</td>
-                <td class="grade ${getGradeClass(course.grade)}">${course.grade}</td>
-                <td>${course.gpa || '—'}</td>
-                <td>${course.score || '—'}</td>
-              </tr>
-            `
-              )
-              .join('')}
-          </tbody>
+  ${term.courses
+    .map(
+      (course) => `
+    <tr>
+      <td>${course.name ?? '—'}</td>
+      <td class="grade ${getGradeClass(course.grade)}">${course.grade ?? '—'}</td>
+      <td>${course.gpa ?? '—'}</td>
+      <td>${course.score ?? '—'}</td>
+    </tr>
+  `
+    )
+    .join('')}
+</tbody>
         </table>
       `;
       termsContainer.appendChild(termElement);
@@ -73,13 +73,33 @@ async function loadTerms() {
 }
 
 function getGradeClass(grade) {
-  if (grade.startsWith('A')) return 'grade-a';
-  if (grade.startsWith('B')) return 'grade-b';
-  if (grade.startsWith('C')) return 'grade-c';
+  if (typeof grade !== 'string') return 'grade-other';
+  const g = grade.toUpperCase();
+  if (g.startsWith('A')) return 'grade-a';
+  if (g.startsWith('B')) return 'grade-b';
+  if (g.startsWith('C')) return 'grade-c';
   return 'grade-other';
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
   await loadSummary();
   await loadTerms();
+});
+
+//Export PDF hit button event
+document.getElementById('exportPdfBtn').addEventListener('click', async () => {
+  try {
+    const res = await fetch('/api/export_pdf');
+    if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+    const data = await res.json();
+
+    if (data.download_url) {
+      window.open(data.download_url, '_blank');
+    } else {
+      alert(data.error || 'Failed to generate transcript.');
+    }
+  } catch (err) {
+    console.error('Export PDF error:', err);
+    alert('Error exporting PDF: ' + err.message);
+  }
 });

@@ -1,6 +1,8 @@
 require 'sinatra'
 require 'dotenv/load'
 require_relative './lib/carmen_client'
+require 'fileutils'
+
 
 set :port, 4567
 
