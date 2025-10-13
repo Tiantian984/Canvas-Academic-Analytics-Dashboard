@@ -1,108 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OSU Academic Archive</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <!-- Header -->
-    <header class="site-header">
-      <h1>OSU Academic Archive</h1>
-      <p class="subtitle">Student Academic Record (Canvas → Processed)</p>
-    </header>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OSU Academic Archive</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <h1>OSU Academic Archive</h1>
+    <p class="subtitle">Student Assignment Overview</p>
+  </header>
 
-    <!-- Top Summary / KPIs -->
-    <section class="summary" aria-labelledby="summary-heading">
-      <h2 id="summary-heading">Overview</h2>
-      <div class="kpis">
-        <div class="kpi"><span class="kpi-label">Total Courses</span><span class="kpi-value" id="total-courses">—</span></div>
-        <div class="kpi"><span class="kpi-label">Avg GPA</span><span class="kpi-value" id="avg-gpa">—</span></div>
-        <div class="kpi"><span class="kpi-label">Avg Score</span><span class="kpi-value" id="avg-score">—</span></div>
-      </div>
-    </section>
+  <!-- Overview KPIs -->
+  <section class="summary" aria-labelledby="summary-heading">
+    <h2 id="summary-heading">Overview</h2>
+    <div class="kpis">
+      <div class="kpi"><span class="kpi-label">Total Courses</span><span class="kpi-value" id="total-courses">—</span></div>
+      <div class="kpi"><span class="kpi-label">Average GPA</span><span class="kpi-value" id="avg-gpa">—</span></div>
+      <div class="kpi"><span class="kpi-label">Average Score</span><span class="kpi-value" id="avg-score">—</span></div>
+    </div>
+  </section>
 
-    <!-- Filters -->
-    <section class="filters" aria-labelledby="filters-heading">
-      <h2 id="filters-heading">Filters</h2>
-      <div class="filter-row">
-        <label>
-          Term
-          <select id="term-filter">
-            <option value="all">All</option>
-          </select>
-        </label>
-        <label>
-          Min Grade
-          <select id="grade-filter">
-            <option value="all">All</option>
-            <option>A</option>
-            <option>A-</option>
-            <option>B+</option>
-            <option>B</option>
-            <option>B-</option>
-            <option>C+</option>
-            <option>C</option>
-          </select>
-        </label>
-        <label>
-          Search
-          <input id="search" type="search" placeholder="Course, code, or instructor" />
-        </label>
-      </div>
-    </section>
+  <main id="terms" aria-labelledby="terms-heading">
+    <h2 id="terms-heading">Terms</h2>
+    <!-- Content dynamically populated by app.js -->
+  </main>
 
-    <!-- Terms -->
-    <main id="terms">
-      <!-- Term Block? Maybe -->
-      <details class="term" open>
-        <summary class="term-header">
-          <span class="term-name">AU23</span>
-          <span class="term-metrics">Term Avg: <strong>—</strong> · Term GPA: <strong>—</strong></span>
-        </summary>
 
-        <div class="term-body">
-          <table class="courses" aria-label="Courses in AU23">
-            <thead>
-              <tr>
-                <th>Course</th>
-                <th>Instructor</th>
-                <th>Grade</th>
-                <th>Score</th>
-                <th>GPA</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Example row -->
-              <tr>
-                <td>
-                  <div class="course">
-                    <div class="course-name">CSE 3901 – Project Experience</div>
-                    <div class="course-meta">Code: CSE 3901</div>
-                  </div>
-                </td>
-                <td>—</td>
-                <td><span class="grade grade-a">A−</span></td>
-                <td>91.2</td>
-                <td>3.7</td>
-              </tr>
-              <!-- Add more rows per term as needed -->
-            </tbody>
-          </table>
-        </div>
-      </details>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <button class="btn" id="exportPdfBtn">Export PDF</button>
+    <small>Data via Canvas (Carmen) REST API.</small>
+  </footer>
 
-      <!-- Duplicate for SP24, AU24, etc. -->
-    </main>
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <button class="btn" aria-disabled="true" title="Hook up later with JS">Export</button>
-      <small>Data sourced via Canvas (Carmen) REST API.</small>
-    </footer>
-    <!-- <script src="app.js"></script> -->
-  </body>
+  <!-- App -->
+  <script src="/app.js"></script>
+</body>
 </html>
-
-
