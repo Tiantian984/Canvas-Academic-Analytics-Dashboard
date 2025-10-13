@@ -123,16 +123,20 @@ get '/api/assignments' do
     course = client.get_course(course_id)
     assignments_raw = client.get_assignments(course_id)
     # debugg
+    puts JSON.pretty_generate(assignments_raw.first) if assignments_raw.is_a?(Array) && !assignments_raw.empty?
+    # debugg
     puts " assignments_raw: #{assignments_raw.inspect}"
     # fetch key info for course-assignment page
     assignments = assignments_raw.map do |a|
-      {
-        name: a['name'],
-        score: a.dig('submission', 'score') || nil,
-        out_of: a['points_possible'],
-        status: a.dig('submission', 'workflow_state') || 'unsubmitted'
-      }
-    end
+    {
+      id: a['id'],  # add
+      name: a['name'],
+      score: a.dig('submission', 'score') || nil,
+      out_of: a['points_possible'],
+      status: a.dig('submission', 'workflow_state') || 'unsubmitted',
+      html_url: a['html_url']  # add
+    }
+  end
 
     json_ok({
       course_id: course_id,
