@@ -56,7 +56,7 @@ ruby main.rb
 http://localhost:4567
 ```
 
-## Project Structure(MVC framework)
+## Project Structure
 ```text
 project3/
 ├── lib/
