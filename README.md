@@ -97,6 +97,6 @@ project3/
 - Modular Backend Design. Implemented with Sinatra and Ruby for maintainable API logic.
 
 ## Testing
-
+All tests are written with Minitest. The project includes two main unit test files — test/test_carmen_client.rb and test/test_processor.rb — which verify course filtering, grade merging, instructor and assignment data processing, and error handling. These tests use stubbed data, so they run offline without accessing the Canvas API. An optional live test , test/test_carmen_live.rb, connects to the real API to check your token and print current courses and assignments. To run tests, make sure your .env file includes both CANVAS_TOKEN and CANVAS_API_TOKEN, install dependencies with bundle install, and execute the test files with bundle exec ruby. This ensures the backend data processing works correctly before integrating with the frontend.
 
 
