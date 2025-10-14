@@ -1,6 +1,6 @@
 # Project 3
 ### Group2
-- A Ruby + JavaScript web app for Project 3 that turns CarmenCanvas course data into something actually easy and clear to look at. Here, you can easily keep track of your assignment performance. Everything under control!
+- A Ruby + JavaScript web app for Project 3 that turns CarmenCanvas course data into something actually easy and clear to look at. Here, you can easily keep track of your assignment performance. Warm color tones were chosen to create a fresh and charming aesthetic.
 
 ## Contributing*
 Team Members:
@@ -21,10 +21,27 @@ XuLu
 
 ```bash
 bundle install
+gem install httparty dotenv
 ```
 
 ### 3. Setup
-Create a .env file in the root directory and include your Canvas API token:
+1. Get Token:
+
+2. Login to Canvas: https://osu.instructure.com
+
+3. Click Account → Settings on the left
+4. Scroll to Approved Integrations
+5. Click + New Access Token
+6. Fill in:
+
+    Purpose: CSE 3901 Project
+    
+    Expires: Choose a date after the course ends 
+7. Click Generate Token
+8. Copy the token immediately (only shown once! Save it!)
+
+9. Configure Token:
+10. Create a .env file in the root directory and include Canvas API token:
 ```bash
 CANVAS_API_TOKEN=your_token_here
 ```
@@ -50,14 +67,19 @@ project3/
 ├── output/
 │   ├── course.html            # Main page for assignment list
 │   ├── course.js              # Frontend script for rendering data
-│   └── styles.css             # UI styling
+│   ├── styles.css             # UI styling
+│   ├── index.html             # home page
+│   └── pic/pic2/pic3.jpg      # pictures
 │
 ├── app.js                    # Defines backend API endpoints
 ├── main.rb                   # Sinatra-style app entry point
 ├── .env                      # Stores Canvas API token (not committed)
 ├── .gitignore                # Excludes .env from version control
 ├── Gemfile                   # Ruby gem dependencies
+├── Gemfile.lock              # # Dependency lock file 
 ├── README.md                 # Project documentation
+├── server.rb                 # Sinatra API server providing Canvas data endpoints
+
 
 ```
 ### Example API Call Flow

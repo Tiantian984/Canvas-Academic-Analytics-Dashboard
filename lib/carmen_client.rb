@@ -95,7 +95,7 @@ class CarmenClient
     end.sort_by { |a| a['due_at'] }
   end
 
-  # Get upcoming assignments from all current courses within the next N days
+  # Get upcoming assignments 
   def get_all_upcoming_assignments(days = 7)
     courses = get_current_courses
     all_assignments = []
@@ -112,8 +112,10 @@ class CarmenClient
     all_assignments.sort_by { |a| a['due_at'] }
   end
 
+  # Wrote a few more below, but they might not all be used in the final version. Just in case
+
   # ==================== Announcement Related ====================
-  
+
   # Get announcements for a specific course
   def get_announcements(course_id, limit = 10)
     make_request("#{BASE_URL}/courses/#{course_id}/discussion_topics?only_announcements=true&per_page=#{limit}")
@@ -138,6 +140,7 @@ class CarmenClient
     all_announcements.sort_by { |a| a['posted_at'] }.reverse
   end
 
+  # Just in case
   # ==================== Module Related ====================
   
   # Get modules for a specific course
@@ -210,7 +213,6 @@ def get_current_courses_with_scores(semester_code = nil)
 rescue
   []
 end
-
 
   private
 
