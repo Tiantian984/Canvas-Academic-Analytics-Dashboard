@@ -9,6 +9,7 @@ Yuhui Tian,
 kyle park,
 XuLu 
 
+
 #### Environment
 
 ### 1. Prerequisites
@@ -55,6 +56,10 @@ ruby main.rb
 ```bash
 http://localhost:4567
 ```
+
+3. Tips
+- Please note that after launching the webpage, it may take a few seconds for the data to fully load. The content will appear shortly, so please waiting for a short while：）
+
 
 ## Project Structure
 ```text
